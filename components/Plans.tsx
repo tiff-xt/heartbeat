@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AppData, Program, Update } from "@/lib/types";
 import { uid } from "@/lib/store";
 import { weeksFromJson, weeksToJson } from "@/lib/importer";
-import type { Tab } from "@/app/page";
+import type { Tab } from "@/lib/types";
 
 function Editor({
   program,

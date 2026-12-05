@@ -1,22 +1,47 @@
-# Heartbeat
+# Heartbeat ♥
 
-Personal workout checklist: import a plan, tap sets off, keep a history.
-Next.js (App Router), no backend. All data lives in the browser's localStorage.
+A cute, phone-first workout tracker. Paste a plan from ChatGPT, tap through
+your sets with hearts instead of checkboxes, and get a little celebration when
+you finish.
 
-## Run
+Built as a personal app with Next.js, React and TypeScript. It's local-first
+(no backend), installable as a PWA, and the animations are hand-built in CSS.
+
+## Features
+
+- **Import from ChatGPT:** copy one prompt into ChatGPT, paste the reply, preview, save. A forgiving parser also reads plain markdown lists, headings and tables.
+- **Tap-to-complete workouts:** per-set heart toggles, a progress bar with a heart riding along, and notes.
+- **Celebration screen:** floating hearts, stats for the day and a row of hearts for the week.
+- **Multiple plans:** multi-week plans with a focus each; switch between them as goals change.
+- **History:** every finished workout with sets done, duration and notes.
+- **Profile:** basic stats, a weight log and one-tap "copy my stats" for ChatGPT.
+- **Backup and restore:** download everything as JSON and restore it on another device.
+
+## Routes
+
+- `/`: homepage describing the project
+- `/app`: the app itself (the home-screen shortcut opens here)
+- `/app?demo`: loads a sample four-week plan if no plans are saved yet
+
+## Run locally
 
     npm install
     npm run dev
 
-## Deploy to Vercel
+## Deploy
 
-Push this folder to a GitHub repo and import it at vercel.com/new (no settings
-or environment variables needed), or run `npx vercel` from this folder.
+Import the repo at vercel.com/new. No environment variables are needed.
+On your phone, open `/app` and use Share → Add to Home Screen.
 
-On your phone, open the site and use Share → Add to Home Screen.
+## Personalize the homepage
 
-## Where things are
+Add your GitHub, portfolio and LinkedIn links in `lib/site.ts`. Empty values are hidden.
 
-- `lib/importer.ts`  parses ChatGPT output (JSON, markdown lists, tables) and holds the prompt
-- `lib/store.ts`     localStorage persistence
-- `components/`      Today, Workout, Plans, History, Import, Me
+## Project layout
+
+- `app/page.tsx`, `app/landing.css`: homepage
+- `app/app/page.tsx`: the app shell and tab bar
+- `components/`: Today, Workout, Celebration, Plans, History, Import, Me
+- `lib/importer.ts`: plan parser and the ChatGPT prompt
+- `lib/store.ts`: localStorage persistence
+- `docs/IDEAS.md`: parked ideas (AI features, product notes)

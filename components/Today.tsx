@@ -2,7 +2,7 @@
 
 import Heart from "@/components/Heart";
 import { AppData, Update } from "@/lib/types";
-import type { Tab } from "@/app/page";
+import type { Tab } from "@/lib/types";
 
 export default function Today({
   data,

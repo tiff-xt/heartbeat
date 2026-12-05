@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Update } from "@/lib/types";
 import { CHATGPT_PROMPT, parsePlan } from "@/lib/importer";
-import type { Tab } from "@/app/page";
+import type { Tab } from "@/lib/types";
 
 export default function ImportView({ update, go }: { update: Update; go: (t: Tab) => void }) {
   const [text, setText] = useState("");

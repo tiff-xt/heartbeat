@@ -1,86 +1,220 @@
-"use client";
+import Link from "next/link";
+import Heart from "@/components/Heart";
+import { site } from "@/lib/site";
+import "./landing.css";
 
-import { useState } from "react";
-import { useAppData } from "@/lib/store";
-import type { HistoryEntry } from "@/lib/types";
-import Celebration from "@/components/Celebration";
-import Today from "@/components/Today";
-import Workout from "@/components/Workout";
-import Plans from "@/components/Plans";
-import History from "@/components/History";
-import ImportView from "@/components/ImportView";
-import Me from "@/components/Me";
+const FEATURES = [
+  {
+    title: "Paste a plan from ChatGPT",
+    body: "Copy one prompt into ChatGPT, paste the reply back, preview it and save. The parser also handles plain markdown lists and tables.",
+  },
+  {
+    title: "Hearts, not checkboxes",
+    body: "Tap each set as you go. Hearts fill with a sparkle and a heart rides the progress bar to the finish.",
+  },
+  {
+    title: "A little party when you finish",
+    body: "Floating hearts, your stats for the day and a row of hearts for the week. Finish every workout in a week and the message changes.",
+  },
+  {
+    title: "Plans for every phase",
+    body: "Save several multi-week plans, each with its own focus, and switch between them as your goals change.",
+  },
+  {
+    title: "History that remembers",
+    body: "Every finished workout keeps the sets you did, how long it took and your notes, grouped by month.",
+  },
+  {
+    title: "Yours, on your phone",
+    body: "Add it to your home screen and it opens like an app. Everything stays in your browser, with backup and restore.",
+  },
+];
 
-const TABS = [
-  ["today", "Today"],
-  ["plans", "Plans"],
-  ["history", "History"],
-  ["import", "Import"],
-  ["me", "Me"],
-] as const;
-export type Tab = (typeof TABS)[number][0];
+const BUILD = [
+  ["Next.js App Router + React 19 + TypeScript", "No UI or animation libraries. Every component and effect is hand-built."],
+  ["Forgiving import parser", "Finds a plan in JSON, fenced code, markdown headings, bullet lists or tables, and normalizes it to one shape."],
+  ["Local-first", "State lives in localStorage with versioned backup and restore. There's no backend to run or pay for."],
+  ["Motion with restraint", "CSS keyframes, spring easing and scroll-driven view timelines. All of it switches off with Reduce Motion."],
+  ["Installable PWA", "Web manifest, home-screen icons and safe-area aware layout for iPhone."],
+  ["Accessible by default", "Real buttons, aria-pressed set toggles, a progressbar role and visible focus states."],
+];
 
-const ICONS: Record<Tab, React.ReactNode> = {
-  today: <path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11" />,
-  plans: <path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" />,
-  history: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </>
-  ),
-  import: <path d="M12 4v10.5M8 10.5l4 4 4-4M5 19.5h14" />,
-  me: (
-    <>
-      <circle cx="12" cy="8.5" r="3.5" />
-      <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
-    </>
-  ),
-};
+const DEMO = [
+  { name: "Barbell hip thrust", detail: "4 × 8-10 · 135 lb", sets: 4 },
+  { name: "Romanian deadlift", detail: "3 × 10 · 95 lb", sets: 3 },
+  { name: "Incline walk", detail: "1 × 10 min", sets: 0 },
+];
 
-export default function Home() {
-  const { data, update } = useAppData();
-  const [tab, setTab] = useState<Tab>("today");
-  const [cheer, setCheer] = useState<HistoryEntry | null>(null);
+function Phone() {
+  return (
+    <div className="phone" aria-hidden>
+      <div className="phone-screen">
+        <p className="p-eyebrow">♥ Week 1</p>
+        <p className="p-title">Lower body</p>
+        <div className="p-progress">
+          <div className="p-bar" />
+          <span className="p-rider">
+            <Heart on size={14} />
+          </span>
+        </div>
+        {DEMO.map((e, i) => (
+          <div key={e.name} className={`p-card p-card-${i}`}>
+            <div className="p-head">
+              <span className={`p-heart p-heart-${i}`}>
+                <Heart size={20} />
+                <Heart on size={20} />
+              </span>
+              <span>
+                <span className="p-name">{e.name}</span>
+                <span className="p-detail">{e.detail}</span>
+              </span>
+            </div>
+            {e.sets > 0 && (
+              <div className="p-sets">
+                {Array.from({ length: e.sets }, (_, s) => (
+                  <span key={s} className={`p-set p-set-${i}-${s}`}>
+                    {s + 1}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+        <div className="p-finish">Finish workout ♥</div>
+        <div className="p-cheer">
+          <Heart on size={54} />
+          <p>Good job!</p>
+          <span>♥ ♥ ♡</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Landing() {
+  const links = [
+    ["GitHub", site.github],
+    ["Portfolio", site.portfolio],
+    ["LinkedIn", site.linkedin],
+  ].filter(([, href]) => href);
 
   return (
-    <div className="shell">
-      <main className="view">
-        <div className="enter" key={tab + (tab === "today" && data?.session ? "-workout" : "")}>
-        {data && tab === "today" &&
-          (data.session ? (
-            <Workout data={data} update={update} onFinish={setCheer} />
-          ) : (
-            <Today data={data} update={update} go={setTab} />
-          ))}
-        {data && tab === "plans" && <Plans data={data} update={update} go={setTab} />}
-        {data && tab === "history" && <History data={data} update={update} />}
-        {data && tab === "import" && <ImportView update={update} go={setTab} />}
-        {data && tab === "me" && <Me data={data} update={update} />}
+    <div className="landing">
+      <header className="l-nav">
+        <span className="l-brand">
+          <Heart on size={22} /> Heartbeat
+        </span>
+        <Link href="/app" className="l-link">
+          Open app
+        </Link>
+      </header>
+
+      <section className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">A personal project</p>
+          <h1>
+            A workout tracker that feels like a <span className="shine">little celebration</span>.
+          </h1>
+          <p className="lede">
+            Heartbeat turns a workout plan into a tap-to-complete checklist on your
+            phone. Plans come straight from a ChatGPT conversation, and finishing a
+            workout gets a shower of hearts.
+          </p>
+          <div className="row wrap">
+            <Link href="/app?demo" className="btn primary">
+              Try it with a sample plan
+            </Link>
+            {site.github && (
+              <a href={site.github} className="btn">
+                View the code
+              </a>
+            )}
+          </div>
+          <p className="muted small">Best on your phone. No sign-up, nothing leaves your browser.</p>
         </div>
-      </main>
-      {cheer && data && <Celebration entry={cheer} data={data} onClose={() => setCheer(null)} />}
-      <nav className="tabs" aria-label="Sections">
-        {TABS.map(([id, label]) => (
-          <button
-            key={id}
-            className={tab === id ? "tab on" : "tab"}
-            aria-current={tab === id ? "page" : undefined}
-            onClick={() => {
-              setTab(id);
-              window.scrollTo(0, 0);
-            }}
-          >
-            <span className="tab-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden>
-                {ICONS[id]}
-              </svg>
-              {id === "today" && data?.session && <span className="dot" aria-label="workout in progress" />}
+        <Phone />
+      </section>
+
+      <section className="l-section">
+        <p className="eyebrow">How it works</p>
+        <h2>From chat to checklist in three steps</h2>
+        <ol className="steps">
+          <li>
+            <b>1</b>
+            <span>
+              <strong>Plan it with ChatGPT.</strong> Talk through your goals, then send
+              the one prompt Heartbeat gives you.
             </span>
-            {label}
-          </button>
-        ))}
-      </nav>
+          </li>
+          <li>
+            <b>2</b>
+            <span>
+              <strong>Paste and preview.</strong> Every week, day and exercise is parsed
+              and shown before anything is saved.
+            </span>
+          </li>
+          <li>
+            <b>3</b>
+            <span>
+              <strong>Tap through your sets.</strong> Hearts fill in, history fills up,
+              and the week&apos;s hearts light up one by one.
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <section className="l-section">
+        <p className="eyebrow">Features</p>
+        <h2>Small app, lots of heart</h2>
+        <div className="features">
+          {FEATURES.map((f) => (
+            <div key={f.title} className="feature">
+              <Heart on size={22} />
+              <h3>{f.title}</h3>
+              <p className="muted">{f.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="l-section">
+        <p className="eyebrow">Under the hood</p>
+        <h2>How it&apos;s built</h2>
+        <dl className="build">
+          {BUILD.map(([t, d]) => (
+            <div key={t}>
+              <dt>{t}</dt>
+              <dd className="muted">{d}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="l-cta">
+        <span className="beat">
+          <Heart on size={64} />
+        </span>
+        <h2>Take it for a spin</h2>
+        <p className="muted">The demo loads a four-week sample plan you can tap through.</p>
+        <Link href="/app?demo" className="btn primary">
+          Open the demo
+        </Link>
+      </section>
+
+      <footer className="l-footer">
+        <span>
+          Designed and built by {site.author} <span className="heart-text">♥</span>
+        </span>
+        {links.length > 0 && (
+          <span className="row wrap">
+            {links.map(([label, href]) => (
+              <a key={label} href={href} className="l-link">
+                {label}
+              </a>
+            ))}
+          </span>
+        )}
+      </footer>
     </div>
   );
 }

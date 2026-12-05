@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Heartbeat",
     short_name: "Heartbeat",
     description: "Personal workout checklist and history",
-    start_url: "/",
+    start_url: "/app",
     display: "standalone",
     background_color: "#fcf6fc",
     theme_color: "#fcf6fc",

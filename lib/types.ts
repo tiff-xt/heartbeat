@@ -1,3 +1,5 @@
+export type Tab = "today" | "plans" | "history" | "import" | "me";
+
 export type Exercise = {
   id: string;
   name: string;
