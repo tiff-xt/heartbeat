@@ -20,7 +20,7 @@ export default function Today({
     return (
       <section className="stack">
         <Heart on size={56} />
-        <p className="eyebrow">Setlist</p>
+        <p className="eyebrow">Heartbeat</p>
         <h1>No plan yet</h1>
         <p className="muted">
           Paste the plan you built in ChatGPT and it becomes a checklist for each

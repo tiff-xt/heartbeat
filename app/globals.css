@@ -57,7 +57,7 @@ button {
 }
 
 .view {
-  padding: calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 96px);
+  padding: calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 104px);
 }
 
 h1 {
@@ -490,7 +490,7 @@ details .field {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom) + 84px);
+  bottom: calc(env(safe-area-inset-bottom) + 92px);
   transform: translateX(-50%);
   background: var(--text);
   color: var(--bg);
@@ -508,47 +508,56 @@ details .field {
   bottom: 0;
   display: flex;
   justify-content: center;
-  padding: 0 8px env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  padding: 6px 8px calc(env(safe-area-inset-bottom) + 6px);
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
 }
 .tab {
-  position: relative;
   flex: 1;
   max-width: 112px;
-  height: 60px;
-  text-align: center;
-  font-size: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 0;
+  font-size: 0.72rem;
   font-weight: 700;
   color: var(--muted);
 }
-.tab.on {
-  color: var(--text);
+.tab-icon {
+  position: relative;
+  width: 54px;
+  height: 32px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s, box-shadow 0.2s;
 }
-.tab.on::before {
-  content: "♥";
-  position: absolute;
-  top: 5px;
-  left: 0;
-  right: 0;
-  font-size: 0.7rem;
-  line-height: 1;
-  color: var(--hot);
-  text-shadow: 0 0 8px var(--glow);
+.tab-icon svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .tab.on {
-  padding-top: 8px;
+  color: var(--accent);
+}
+.tab.on .tab-icon {
+  background: linear-gradient(135deg, var(--hot), #d81b90);
+  color: #fff;
+  box-shadow: 0 0 16px -2px var(--glow);
 }
 .dot {
   position: absolute;
-  top: 14px;
-  right: 22%;
-  width: 7px;
-  height: 7px;
+  top: 1px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: var(--accent);
+  border: 2px solid var(--surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -629,7 +638,6 @@ h1 {
 }
 .dot {
   background: var(--hot);
-  box-shadow: 0 0 8px var(--glow);
 }
 .go::after {
   content: " ♥";

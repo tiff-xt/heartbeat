@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Setlist",
+  title: "Heartbeat",
   description: "Personal workout checklist and history",
-  appleWebApp: { capable: true, title: "Setlist", statusBarStyle: "default" },
+  appleWebApp: { capable: true, title: "Heartbeat", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 

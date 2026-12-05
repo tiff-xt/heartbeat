@@ -47,7 +47,7 @@ export default function Me({ data, update }: { data: AppData; update: Update }) 
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `setlist-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `heartbeat-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   };
@@ -60,7 +60,7 @@ export default function Me({ data, update }: { data: AppData; update: Update }) 
       update(() => ({ ...next, session: undefined }));
       flash("Backup restored");
     } catch {
-      flash("That file isn't a Setlist backup");
+      flash("That file isn't a Heartbeat backup");
     }
   };
 

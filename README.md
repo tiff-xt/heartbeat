@@ -1,4 +1,4 @@
-# Setlist
+# Heartbeat
 
 Personal workout checklist: import a plan, tap sets off, keep a history.
 Next.js (App Router), no backend. All data lives in the browser's localStorage.

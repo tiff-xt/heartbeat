@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { AppData, emptyData, emptyProfile, Update } from "./types";
 
-const KEY = "setlist:v1";
+const KEY = "heartbeat:v1";
 
 export function uid(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {

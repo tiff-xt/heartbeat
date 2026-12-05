@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Setlist",
-    short_name: "Setlist",
+    name: "Heartbeat",
+    short_name: "Heartbeat",
     description: "Personal workout checklist and history",
     start_url: "/",
     display: "standalone",
