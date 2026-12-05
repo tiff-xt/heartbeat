@@ -3,13 +3,7 @@
 import Heart from "@/components/Heart";
 import { useState } from "react";
 import { AppData, Update } from "@/lib/types";
-
-function startOfWeek(): number {
-  const d = new Date();
-  d.setHours(0, 0, 0, 0);
-  d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); // Monday
-  return d.getTime();
-}
+import { startOfWeek } from "@/lib/store";
 
 export default function History({ data, update }: { data: AppData; update: Update }) {
   const [open, setOpen] = useState<string | null>(null);

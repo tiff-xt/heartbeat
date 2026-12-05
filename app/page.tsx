@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { useAppData } from "@/lib/store";
+import type { HistoryEntry } from "@/lib/types";
+import Celebration from "@/components/Celebration";
 import Today from "@/components/Today";
 import Workout from "@/components/Workout";
 import Plans from "@/components/Plans";
@@ -39,13 +41,15 @@ const ICONS: Record<Tab, React.ReactNode> = {
 export default function Home() {
   const { data, update } = useAppData();
   const [tab, setTab] = useState<Tab>("today");
+  const [cheer, setCheer] = useState<HistoryEntry | null>(null);
 
   return (
     <div className="shell">
       <main className="view">
+        <div className="enter" key={tab + (tab === "today" && data?.session ? "-workout" : "")}>
         {data && tab === "today" &&
           (data.session ? (
-            <Workout data={data} update={update} />
+            <Workout data={data} update={update} onFinish={setCheer} />
           ) : (
             <Today data={data} update={update} go={setTab} />
           ))}
@@ -53,7 +57,9 @@ export default function Home() {
         {data && tab === "history" && <History data={data} update={update} />}
         {data && tab === "import" && <ImportView update={update} go={setTab} />}
         {data && tab === "me" && <Me data={data} update={update} />}
+        </div>
       </main>
+      {cheer && data && <Celebration entry={cheer} data={data} onClose={() => setCheer(null)} />}
       <nav className="tabs" aria-label="Sections">
         {TABS.map(([id, label]) => (
           <button

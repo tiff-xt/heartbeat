@@ -5,7 +5,15 @@ import { useEffect } from "react";
 import { AppData, HistoryEntry, Update } from "@/lib/types";
 import { uid } from "@/lib/store";
 
-export default function Workout({ data, update }: { data: AppData; update: Update }) {
+export default function Workout({
+  data,
+  update,
+  onFinish,
+}: {
+  data: AppData;
+  update: Update;
+  onFinish: (entry: HistoryEntry) => void;
+}) {
   const s = data.session!;
   const program = data.programs.find((p) => p.id === s.programId);
   const week = program?.weeks.find((w) => w.id === s.weekId);
@@ -23,12 +31,17 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
     0
   );
 
-  const setDone = (exId: string, n: number) =>
+  const allDone = total > 0 && ticked >= total;
+  const pct = total ? (ticked / total) * 100 : 0;
+
+  const setDone = (exId: string, n: number) => {
+    if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate(8);
     update((d) =>
       d.session
         ? { ...d, session: { ...d.session, done: { ...d.session.done, [exId]: n } } }
         : d
     );
+  };
 
   const finish = () => {
     if (ticked < total && !window.confirm("Some sets aren't checked off. Save the workout anyway?")) return;
@@ -53,6 +66,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
       })),
     };
     update((d) => ({ ...d, session: undefined, history: [entry, ...d.history] }));
+    onFinish(entry);
     window.scrollTo(0, 0);
   };
 
@@ -73,11 +87,20 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
         <h1>{day.name}</h1>
       </div>
 
-      <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={ticked}>
-        <div className="bar" style={{ width: `${total ? (ticked / total) * 100 : 0}%` }} />
+      <div
+        className={allDone ? "progress full" : "progress"}
+        role="progressbar"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={ticked}
+      >
+        <div className="bar" style={{ width: `${pct}%` }} />
+        <span className="rider" style={{ left: `${pct}%` }}>
+          <Heart on size={20} />
+        </span>
       </div>
       <p className="muted small tnum">
-        {ticked >= total && total > 0 ? "All sets done ♥" : `${ticked} of ${total} sets`}
+        {allDone ? "All sets done ♥" : `${ticked} of ${total} sets`}
       </p>
 
       <ul className="list">
@@ -97,7 +120,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
                 aria-pressed={complete}
                 onClick={() => setDone(e.id, complete ? 0 : e.sets)}
               >
-                <Heart on={complete} />
+                <Heart on={complete} burst />
                 <span className="grow">
                   <span className="card-title">{e.name}</span>
                   {detail && <span className="detail tnum">{detail}</span>}
@@ -133,7 +156,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
           update((d) => (d.session ? { ...d, session: { ...d.session, notes: e.target.value } } : d))
         }
       />
-      <button className="btn primary" onClick={finish}>
+      <button className={allDone ? "btn primary ready" : "btn primary"} onClick={finish}>
         Finish workout ♥
       </button>
     </section>

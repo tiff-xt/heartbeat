@@ -19,7 +19,9 @@ export default function Today({
   if (!program) {
     return (
       <section className="stack">
-        <Heart on size={56} />
+        <span className="beat">
+          <Heart on size={56} />
+        </span>
         <p className="eyebrow">Heartbeat</p>
         <h1>No plan yet</h1>
         <p className="muted">
@@ -44,6 +46,11 @@ export default function Today({
     );
   const done = doneIn(week.id);
 
+  const nextId = week.days.find((d) => !done.has(d.id))?.id;
+  const hour = new Date().getHours();
+  const hello = hour < 5 ? "Up late" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  const first = data.profile.name.trim().split(/\s+/)[0];
+
   const start = (dayId: string) =>
     update((d) => ({
       ...d,
@@ -60,6 +67,10 @@ export default function Today({
   return (
     <section className="stack">
       <div>
+        <p className="hello">
+          {hello}
+          {first ? `, ${first}` : ""} <span className="twinkle">✦</span>
+        </p>
         <p className="eyebrow">{program.focus || "Current plan"}</p>
         {data.programs.length > 1 ? (
           <select
@@ -105,16 +116,23 @@ export default function Today({
         </div>
       )}
 
-      <p className="eyebrow">
-        {week.label} · {done.size} of {week.days.length} done
-      </p>
+      <div className="row between">
+        <p className="eyebrow">
+          {week.label} · {done.size} of {week.days.length} done
+        </p>
+        <span className="lives">
+          {week.days.map((d) => (
+            <Heart key={d.id} on={done.has(d.id)} size={18} />
+          ))}
+        </span>
+      </div>
 
       <ul className="list">
         {week.days.map((day) => {
           const isDone = done.has(day.id);
           return (
             <li key={day.id}>
-              <button className={isDone ? "card day done" : "card day"} onClick={() => start(day.id)}>
+              <button className={isDone ? "card day done" : day.id === nextId ? "card day next" : "card day"} onClick={() => start(day.id)}>
                 <Heart on={isDone} />
                 <span className="grow">
                   <span className="card-title">{day.name}</span>

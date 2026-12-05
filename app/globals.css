@@ -560,11 +560,6 @@ details .field {
   border: 2px solid var(--surface);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
-  }
-}
 
 body {
   background:
@@ -588,7 +583,7 @@ body {
   fill: var(--hot);
   stroke: var(--hot);
   filter: drop-shadow(0 0 5px var(--glow));
-  animation: pop 0.3s ease;
+  animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .stat-n .heart {
   vertical-align: -1px;
@@ -605,8 +600,11 @@ body {
   }
 }
 .eyebrow::before {
-  content: "♥ ";
+  content: "♥";
+  display: inline-block;
+  margin-right: 0.45em;
   color: var(--hot);
+  animation: beat 1.8s ease-in-out infinite;
 }
 h1 {
   text-shadow: 0 0 22px color-mix(in srgb, var(--glow) 45%, transparent);
@@ -655,4 +653,348 @@ h1 {
 .shell {
   position: relative;
   z-index: 0;
+}
+
+/* ---------- motion ---------- */
+@keyframes beat {
+  0%, 56%, 100% { scale: 1; }
+  14% { scale: 1.22; }
+  28% { scale: 1; }
+  42% { scale: 1.14; }
+}
+@keyframes rise {
+  from { opacity: 0; translate: 0 14px; }
+}
+@keyframes pop-in {
+  from { opacity: 0; scale: 0.5; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes drift {
+  to { background-position: 180px -180px; }
+}
+@keyframes breathe {
+  50% { box-shadow: 0 0 26px -4px var(--glow); border-color: color-mix(in srgb, var(--glow) 70%, var(--line)); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; scale: 0.8; rotate: 0deg; }
+  50% { opacity: 1; scale: 1.15; rotate: 40deg; }
+}
+@keyframes sparks {
+  from { opacity: 1; scale: 0.2; }
+  to { opacity: 0; scale: 1.5; }
+}
+@keyframes ring {
+  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--glow) 70%, transparent); }
+  to { box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes jelly {
+  0% { scale: 0.8; }
+  40% { scale: 1.15 0.9; }
+  70% { scale: 0.95 1.06; }
+  100% { scale: 1; }
+}
+@keyframes settle {
+  0% { scale: 1.02; }
+  40% { scale: 0.98; rotate: -0.6deg; }
+  70% { rotate: 0.4deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+@keyframes shimmer {
+  from { translate: -100% 0; }
+  to { translate: 250% 0; }
+}
+@keyframes ready {
+  0%, 100% { scale: 1; box-shadow: 0 6px 20px -6px var(--glow); }
+  50% { scale: 1.025; box-shadow: 0 6px 34px -2px var(--glow); }
+}
+@keyframes ripple {
+  from { scale: 0.7; opacity: 0.8; }
+  to { scale: 1.7; opacity: 0; }
+}
+@keyframes floatup {
+  0% { transform: translate(0, 0) rotate(0deg) scale(0.6); opacity: 0; }
+  12% { opacity: 0.95; }
+  100% { transform: translate(var(--drift), -115vh) rotate(var(--rot)) scale(1.15); opacity: 0; }
+}
+@keyframes sink {
+  to { scale: 0.92; }
+}
+@keyframes bob {
+  50% { translate: 0 -2px; }
+}
+
+/* views and lists ease in, one after another */
+.enter > section > * {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.enter > section > :nth-child(2) { animation-delay: 0.05s; }
+.enter > section > :nth-child(3) { animation-delay: 0.1s; }
+.enter > section > :nth-child(4) { animation-delay: 0.15s; }
+.enter > section > :nth-child(n + 5) { animation-delay: 0.2s; }
+.list > li {
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transform-origin: 50% 0;
+}
+.list > li:nth-child(1) { animation-delay: 0.12s; }
+.list > li:nth-child(2) { animation-delay: 0.17s; }
+.list > li:nth-child(3) { animation-delay: 0.22s; }
+.list > li:nth-child(4) { animation-delay: 0.27s; }
+.list > li:nth-child(5) { animation-delay: 0.32s; }
+.list > li:nth-child(n + 6) { animation-delay: 0.37s; }
+/* cards tuck away as they scroll off the top */
+@supports (animation-timeline: view()) {
+  .list > li {
+    animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, sink linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, exit 0% exit 100%;
+  }
+}
+
+/* background hearts drift slowly */
+.shell::before {
+  animation: drift 50s linear infinite;
+}
+
+.hello {
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.twinkle {
+  display: inline-block;
+  color: var(--hot);
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+.beat {
+  display: inline-block;
+  align-self: flex-start;
+  animation: beat 1.6s ease-in-out infinite;
+}
+
+.hw {
+  position: relative;
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  line-height: 0;
+}
+.hw.burst.on::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 -20px var(--hot), 17px -10px var(--lilac), 17px 10px var(--glow),
+    0 20px var(--hot), -17px 10px var(--lilac), -17px -10px var(--glow);
+  animation: sparks 0.55s ease-out forwards;
+  pointer-events: none;
+}
+.hw.burst.on::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: ring 0.5s ease-out forwards;
+  pointer-events: none;
+}
+
+.lives {
+  display: inline-flex;
+  gap: 3px;
+  flex: none;
+}
+.lives .hw.on {
+  animation: bob 2.4s ease-in-out infinite;
+}
+.lives .hw:nth-child(2n) { animation-delay: 0.3s; }
+.lives .hw:nth-child(3n) { animation-delay: 0.6s; }
+.lives.big {
+  gap: 6px;
+}
+
+.btn,
+.pill,
+.set,
+.card.day,
+.tab-icon {
+  transition: transform 0.15s, scale 0.15s, box-shadow 0.25s, background 0.2s, border-color 0.2s;
+}
+.tab:active .tab-icon {
+  scale: 0.88;
+}
+.tab.on .tab-icon {
+  animation: jelly 0.4s ease;
+}
+.pill.on {
+  animation: jelly 0.35s ease;
+}
+.day.next {
+  animation: rise 0.45s backwards, breathe 3s ease-in-out 0.6s infinite;
+}
+.day.next .go {
+  animation: beat 1.8s ease-in-out infinite;
+}
+.set.on {
+  animation: jelly 0.4s ease, ring 0.5s ease-out;
+}
+.list > li.ex.done {
+  animation: settle 0.4s ease;
+}
+.ex .card-title {
+  transition: color 0.2s;
+}
+
+.progress {
+  position: relative;
+}
+.bar {
+  position: relative;
+  overflow: hidden;
+  transition: width 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  animation: shimmer 2.4s ease-in-out infinite;
+}
+.rider {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+  transition: left 0.45s cubic-bezier(0.34, 1.3, 0.64, 1);
+  animation: beat 1.6s ease-in-out infinite;
+}
+.rider .heart.on {
+  animation: none;
+}
+.progress.full .rider {
+  animation-duration: 0.8s;
+}
+.btn.primary.ready {
+  animation: ready 1.5s ease-in-out infinite;
+}
+
+/* ---------- workout complete ---------- */
+.cheer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  text-align: center;
+  background: radial-gradient(circle at 50% 32%, #ffffff 0%, #ffe1f4 48%, #efe2ff 100%);
+  animation: fade-in 0.3s ease;
+}
+.cheer-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.cheer-card > * {
+  animation: pop-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.cheer-card > :nth-child(2) { animation-delay: 0.15s; }
+.cheer-card > :nth-child(3) { animation-delay: 0.22s; }
+.cheer-card > :nth-child(4) { animation-delay: 0.3s; }
+.cheer-card > :nth-child(5) { animation-delay: 0.4s; }
+.cheer-card > :nth-child(6) { animation-delay: 0.5s; }
+.cheer-card > :nth-child(7) { animation-delay: 0.6s; }
+.cheer h2 {
+  margin: 0;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-shadow: 0 0 26px color-mix(in srgb, var(--glow) 55%, transparent);
+}
+.big-heart {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+}
+.big-heart::before,
+.big-heart::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--glow);
+  animation: ripple 2.2s ease-out infinite;
+}
+.big-heart::after {
+  animation-delay: 1.1s;
+}
+.big-heart .hw {
+  animation: beat 1.2s ease-in-out infinite;
+}
+.big-heart .heart.on {
+  animation: none;
+  filter: drop-shadow(0 0 18px var(--glow));
+}
+.cheer-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+.cheer-stats div {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 22px -12px var(--glow);
+}
+.cheer-stats b {
+  font-size: 1.7rem;
+  line-height: 1.1;
+  color: var(--accent);
+}
+.cheer-stats span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.btn.wide {
+  width: 100%;
+  margin-top: 8px;
+}
+.bit {
+  position: absolute;
+  bottom: -48px;
+  line-height: 1;
+  pointer-events: none;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--glow) 60%, transparent);
+  animation: floatup linear infinite backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition: none !important;
+  }
+  .bit {
+    display: none;
+  }
 }

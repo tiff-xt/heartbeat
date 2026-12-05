@@ -12,6 +12,14 @@ export function uid(): string {
   return Math.random().toString(36).slice(2, 10);
 }
 
+/** Monday 00:00 of the current week, as a timestamp. */
+export function startOfWeek(): number {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d.getTime();
+}
+
 /** Fill in anything missing so older or hand-edited backups still load. */
 export function coerce(raw: unknown): AppData | null {
   if (!raw || typeof raw !== "object") return null;
