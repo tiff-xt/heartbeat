@@ -22,7 +22,14 @@ export const CHATGPT_PROMPT = `Take the workout plan we've built in this convers
         {
           "name": "Monday - Lower body",
           "exercises": [
-            { "name": "Back squat", "sets": 4, "reps": "6-8", "weight": "135 lb", "notes": "2 min rest" }
+            {
+              "name": "Back squat",
+              "sets": 4,
+              "reps": "6-8",
+              "weight": "135 lb",
+              "notes": "2 min rest",
+              "howTo": ["Bar on upper back, feet shoulder-width", "Sit hips back and down until thighs are parallel", "Drive up through your whole foot"]
+            }
           ]
         }
       ]
@@ -34,6 +41,7 @@ Rules:
 - Include every week of the plan as its own entry in "weeks", even when weeks repeat.
 - "sets" is a number. "reps" is a string ("10", "6-8", "30 sec", "AMRAP").
 - "weight" and "notes" are optional. Leave them out when not specified.
+- "howTo" is 2-4 short, plain steps on how to do the exercise with good form.
 - Include warm-ups, cardio and conditioning as exercises (sets: 1, reps = the duration or distance).
 - Leave rest days out.`;
 
@@ -110,6 +118,11 @@ function normExercise(raw: any): Exercise | null {
     sets: clampSets(sets),
     reps,
   };
+  const how = raw.howTo ?? raw.how_to ?? raw.instructions ?? raw.steps ?? raw.description ?? raw.form;
+  const howTo = (Array.isArray(how) ? how.map(str) : str(how).split(/\n+|(?<=\.)\s+(?=[A-Z])/))
+    .map((t) => t.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim())
+    .filter(Boolean);
+  if (howTo.length) ex.howTo = howTo;
   const weight = str(raw.weight ?? raw.load ?? raw.intensity);
   const notes = str(raw.notes ?? raw.note ?? raw.rest ?? raw.cue);
   if (weight) ex.weight = weight;

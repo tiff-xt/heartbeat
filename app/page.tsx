@@ -25,8 +25,8 @@ const FEATURES = [
     body: "Every finished workout keeps the sets you did, how long it took and your notes, grouped by month.",
   },
   {
-    title: "Yours, on your phone",
-    body: "Add it to your home screen and it opens like an app. Everything stays in your browser, with backup and restore.",
+    title: "Form guides built in",
+    body: "Every exercise has a How to button with start and finish photos and step-by-step form, matched from an 870-exercise library.",
   },
 ];
 

@@ -32,6 +32,7 @@ export function coerce(raw: unknown): AppData | null {
     weekByProgram: r.weekByProgram ?? {},
     profile: { ...emptyProfile, ...(r.profile ?? {}) },
     weighIns: Array.isArray(r.weighIns) ? r.weighIns : [],
+    guides: r.guides && typeof r.guides === "object" ? r.guides : {},
   };
 }
 

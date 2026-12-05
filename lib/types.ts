@@ -7,6 +7,8 @@ export type Exercise = {
   reps: string;
   weight?: string;
   notes?: string;
+  /** How-to steps that came with the plan (e.g. from ChatGPT). */
+  howTo?: string[];
 };
 
 export type Day = { id: string; name: string; exercises: Exercise[] };
@@ -75,6 +77,8 @@ export type AppData = {
   history: HistoryEntry[];
   profile: Profile;
   weighIns: WeighIn[];
+  /** Exercise name key -> library guide id picked by hand ("none" hides the guide). */
+  guides: Record<string, string>;
 };
 
 export type Update = (fn: (d: AppData) => AppData) => void;
@@ -96,4 +100,5 @@ export const emptyData: AppData = {
   history: [],
   profile: emptyProfile,
   weighIns: [],
+  guides: {},
 };

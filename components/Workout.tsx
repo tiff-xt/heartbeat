@@ -1,8 +1,10 @@
 "use client";
 
 import Heart from "@/components/Heart";
-import { useEffect } from "react";
-import { AppData, HistoryEntry, Update } from "@/lib/types";
+import { useEffect, useState } from "react";
+import ExerciseGuide from "@/components/ExerciseGuide";
+import { loadGuides } from "@/lib/exercises";
+import { AppData, Exercise, HistoryEntry, Update } from "@/lib/types";
 import { uid } from "@/lib/store";
 
 export default function Workout({
@@ -19,6 +21,13 @@ export default function Workout({
   const week = program?.weeks.find((w) => w.id === s.weekId);
   const day = week?.days.find((d) => d.id === s.dayId);
   const missing = !program || !week || !day;
+  const [guideFor, setGuideFor] = useState<Exercise | null>(null);
+
+  // Warm the guide library in the background so "How to" opens instantly.
+  useEffect(() => {
+    const t = setTimeout(() => loadGuides().catch(() => {}), 800);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     if (missing) update((d) => ({ ...d, session: undefined }));
@@ -127,6 +136,16 @@ export default function Workout({
                   {e.notes && <span className="muted small">{e.notes}</span>}
                 </span>
               </button>
+              <button
+                className="info"
+                aria-label={`How to do ${e.name}`}
+                onClick={() => setGuideFor(e)}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden>
+                  <path d="M4 5.5C4 4.7 4.7 4 5.5 4H10c1.1 0 2 .9 2 2v14c0-.8-.7-1.5-1.5-1.5h-5c-.8 0-1.5-.7-1.5-1.5V5.5zM20 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v14c0-.8.7-1.5 1.5-1.5h5c.8 0 1.5-.7 1.5-1.5V5.5z" />
+                </svg>
+                How to
+              </button>
               {e.sets > 1 && (
                 <div className="sets" aria-label={`Sets for ${e.name}`}>
                   {Array.from({ length: e.sets }, (_, i) => (
@@ -156,6 +175,9 @@ export default function Workout({
           update((d) => (d.session ? { ...d, session: { ...d.session, notes: e.target.value } } : d))
         }
       />
+      {guideFor && (
+        <ExerciseGuide exercise={guideFor} data={data} update={update} onClose={() => setGuideFor(null)} />
+      )}
       <button className={allDone ? "btn primary ready" : "btn primary"} onClick={finish}>
         Finish workout ♥
       </button>
