@@ -9,6 +9,20 @@ you finish.
 Built as a personal app with Next.js, React and TypeScript. It's local-first
 (no backend), installable as a PWA, and the animations are hand-built in CSS.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/today.png" width="180" alt="Today: this week's workouts with hearts for completed days">
+  <img src="docs/screenshots/workout.png" width="180" alt="Workout: tap-to-complete sets with a heart riding the progress bar">
+  <img src="docs/screenshots/celebration.png" width="180" alt="Celebration screen after finishing a workout">
+  <img src="docs/screenshots/history.png" width="180" alt="History of completed workouts">
+  <img src="docs/screenshots/import.png" width="180" alt="Importing a plan from ChatGPT">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/homepage.png" width="760" alt="Homepage with an animated phone demo">
+</p>
+
 ## Features
 
 - **Import from ChatGPT:** copy one prompt into ChatGPT, paste the reply, preview, save. A forgiving parser also reads plain markdown lists, headings and tables.
