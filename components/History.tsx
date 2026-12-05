@@ -1,5 +1,6 @@
 "use client";
 
+import Heart from "@/components/Heart";
 import { useState } from "react";
 import { AppData, Update } from "@/lib/types";
 
@@ -28,11 +29,11 @@ export default function History({ data, update }: { data: AppData; update: Updat
       </div>
       <div className="stats">
         <div className="stat">
-          <span className="stat-n tnum">{thisWeek}</span>
+          <span className="stat-n tnum"><Heart on size={22} /> {thisWeek}</span>
           <span className="muted small">this week</span>
         </div>
         <div className="stat">
-          <span className="stat-n tnum">{data.history.length}</span>
+          <span className="stat-n tnum"><Heart on size={22} /> {data.history.length}</span>
           <span className="muted small">all time</span>
         </div>
       </div>
@@ -64,7 +65,7 @@ export default function History({ data, update }: { data: AppData; update: Updat
                         {h.programName} · {h.weekLabel}
                       </span>
                       <span className="muted small tnum">
-                        {done === sets ? "All sets" : `${done}/${sets} sets`} · {h.minutes} min
+                        {done === sets ? "All sets ♥" : `${done}/${sets} sets`} · {h.minutes} min
                       </span>
                     </span>
                   </button>

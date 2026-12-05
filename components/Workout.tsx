@@ -1,5 +1,6 @@
 "use client";
 
+import Heart from "@/components/Heart";
 import { useEffect } from "react";
 import { AppData, HistoryEntry, Update } from "@/lib/types";
 import { uid } from "@/lib/store";
@@ -76,7 +77,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
         <div className="bar" style={{ width: `${total ? (ticked / total) * 100 : 0}%` }} />
       </div>
       <p className="muted small tnum">
-        {ticked} of {total} sets
+        {ticked >= total && total > 0 ? "All sets done ♥" : `${ticked} of ${total} sets`}
       </p>
 
       <ul className="list">
@@ -96,9 +97,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
                 aria-pressed={complete}
                 onClick={() => setDone(e.id, complete ? 0 : e.sets)}
               >
-                <span className={complete ? "mark on" : "mark"} aria-hidden>
-                  {complete ? "✓" : ""}
-                </span>
+                <Heart on={complete} />
                 <span className="grow">
                   <span className="card-title">{e.name}</span>
                   {detail && <span className="detail tnum">{detail}</span>}
@@ -115,7 +114,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
                       aria-label={`Set ${i + 1}`}
                       onClick={() => setDone(e.id, n === i + 1 ? i : i + 1)}
                     >
-                      {i + 1}
+                      {i < n ? "♥" : i + 1}
                     </button>
                   ))}
                 </div>
@@ -135,7 +134,7 @@ export default function Workout({ data, update }: { data: AppData; update: Updat
         }
       />
       <button className="btn primary" onClick={finish}>
-        Finish workout
+        Finish workout ♥
       </button>
     </section>
   );

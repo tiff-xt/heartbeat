@@ -1,5 +1,6 @@
 "use client";
 
+import Heart from "@/components/Heart";
 import { AppData, Update } from "@/lib/types";
 import type { Tab } from "@/app/page";
 
@@ -18,6 +19,7 @@ export default function Today({
   if (!program) {
     return (
       <section className="stack">
+        <Heart on size={56} />
         <p className="eyebrow">Setlist</p>
         <h1>No plan yet</h1>
         <p className="muted">
@@ -96,7 +98,7 @@ export default function Today({
                 }
               >
                 {w.label}
-                <span className="pill-count">{full ? "✓" : `${n}/${w.days.length}`}</span>
+                <span className="pill-count">{full ? "♥" : `${n}/${w.days.length}`}</span>
               </button>
             );
           })}
@@ -113,9 +115,7 @@ export default function Today({
           return (
             <li key={day.id}>
               <button className={isDone ? "card day done" : "card day"} onClick={() => start(day.id)}>
-                <span className={isDone ? "mark on" : "mark"} aria-hidden>
-                  {isDone ? "✓" : ""}
-                </span>
+                <Heart on={isDone} />
                 <span className="grow">
                   <span className="card-title">{day.name}</span>
                   <span className="muted small">

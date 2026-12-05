@@ -4,12 +4,12 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Setlist",
   description: "Personal workout checklist and history",
-  appleWebApp: { capable: true, title: "Setlist", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Setlist", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#11130f",
+  themeColor: "#fcf6fc",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

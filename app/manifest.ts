@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Personal workout checklist and history",
     start_url: "/",
     display: "standalone",
-    background_color: "#11130f",
-    theme_color: "#11130f",
+    background_color: "#fcf6fc",
+    theme_color: "#fcf6fc",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
       { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
