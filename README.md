@@ -1,5 +1,7 @@
 # Heartbeat ♥
 
+**Live:** [heartbeatfit.vercel.app](https://heartbeatfit.vercel.app) · [Try the demo](https://heartbeatfit.vercel.app/app?demo)
+
 A cute, phone-first workout tracker. Paste a plan from ChatGPT, tap through
 your sets with hearts instead of checkboxes, and get a little celebration when
 you finish.
